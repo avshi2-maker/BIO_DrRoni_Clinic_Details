@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Roni Sapir - Acupuncture Clinic Manager</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 15px;
+            direction: rtl;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .lang-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: #764ba2;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(118,75,162,0.4);
+            transition: all 0.3s ease;
+            color: #fff;
+            font-weight: 600;
+        }
+        
+        .lang-toggle:hover {
+            background: #5a3780;
+            transform: scale(1.05);
+        }
+        
+        .header {
+            background: white;
+            color: #333;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            color: #764ba2;
+        }
+        
+        .header .subtitle {
+            font-size: 1.1em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .header .credentials {
+            font-size: 0.9em;
+            color: #999;
+        }
+        
+        .patient-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        
+        .patient-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .patient-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            color: white;
+        }
+        
+        .patient-info {
+            flex: 1;
+        }
+        
+        .patient-name {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .patient-phone {
+            color: #764ba2;
+            font-weight: 600;
+            direction: ltr;
+            text-align: left;
+        }
+        
+        .patient-meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .quick-templates {
+            margin-bottom: 20px;
+        }
+        
+        .quick-templates h3 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 12px;
+        }
+        
+        .template-btn {
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .template-btn:hover {
+            border-color: #764ba2;
+            background: #f8f5ff;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(118,75,162,0.2);
+        }
+        
+        .template-btn i {
+            color: #764ba2;
+            font-size: 1.8em;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .template-title {
+            font-weight: 600;
+            font-size: 0.95em;
+            color: #333;
+        }
+        
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+        }
+        
+        .action-btn {
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1em;
+        }
+        
+        .btn-call { 
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white; 
+        }
+        
+        .btn-whatsapp { 
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white; 
+        }
+        
+        .btn-appointment {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+        
+        .location-btn {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .location-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255,107,107,0.3);
+        }
+        
+        .location-btn i {
+            font-size: 1.2em;
+        }
+        
+        .message-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .message-modal.show {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 650px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            direction: rtl;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        body.ltr .modal-content {
+            direction: ltr;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .modal-title {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #764ba2;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 2em;
+            cursor: pointer;
+            color: #999;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .close-btn:hover {
+            background: #f0f0f0;
+            color: #333;
+        }
+        
+        .message-preview {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            white-space: pre-wrap;
+            font-family: 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            max-height: 450px;
+            overflow-y: auto;
+            border-left: 4px solid #764ba2;
+        }
+        
+        .modal-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        .appointment-form {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #764ba2;
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .clinic-info {
+            background: #f0f7ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .clinic-info h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .clinic-info p {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+        
+        .hidden { display: none !important; }
+        
+        @media (max-width: 768px) {
+            .template-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+            
+            .modal-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="lang-toggle" onclick="toggleLanguage()">
+        <span id="currentLang">עב</span> → <span id="targetLang">EN</span>
+    </button>
+    
+    <div class="container">
+        <div class="header">
+            <h1>
+                <span class="lang-he">🩺 ד"ר רוני ספיר</span>
+                <span class="lang-en hidden">🩺 Dr. Roni Sapir</span>
+            </h1>
+            <div class="subtitle">
+                <span class="lang-he">אקופונקטורה ורפואה אינטגרטיבית</span>
+                <span class="lang-en hidden">Acupuncture & Integrative Medicine</span>
+            </div>
+            <div class="credentials">
+                <span class="lang-he">Ph.D | 35+ שנות ניסיון קליני</span>
+                <span class="lang-en hidden">Ph.D | 35+ Years Clinical Experience</span>
+            </div>
+        </div>
+        
+        <!-- Sample Patient Card -->
+        <div class="patient-card">
+            <div class="patient-header">
+                <div class="patient-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="patient-info">
+                    <div class="patient-name">
+                        <span class="lang-he">דני לוי</span>
+                        <span class="lang-en hidden">Danny Levy</span>
+                    </div>
+                    <div class="patient-phone">050-1234567</div>
+                </div>
+            </div>
+            
+            <div class="patient-meta">
+                <div>
+                    <i class="fas fa-calendar"></i> 
+                    <span class="lang-he">21 נובמבר 2025</span>
+                    <span class="lang-en hidden">November 21, 2025</span>
+                </div>
+                <div>
+                    <i class="fas fa-clock"></i> 
+                    <span class="lang-he">לפני שעה</span>
+                    <span class="lang-en hidden">1 hour ago</span>
+                </div>
+                <div>
+                    <i class="fas fa-phone-alt"></i> 
+                    <span class="lang-he">שיחה נכנסת</span>
+                    <span class="lang-en hidden">Incoming Call</span>
+                </div>
+            </div>
+            
+            <div class="quick-templates">
+                <h3>
+                    <i class="fas fa-envelope-open-text"></i> 
+                    <span class="lang-he">תבניות מהירות:</span>
+                    <span class="lang-en hidden">Quick Templates:</span>
+                </h3>
+                
+                <div class="template-grid">
+                    <button class="template-btn" onclick="sendTemplate('050-1234567', 'welcome')">
+                        <i class="fas fa-hand-sparkles"></i>
+                        <span class="template-title lang-he">ברוך הבא</span>
+                        <span class="template-title lang-en hidden">Welcome</span>
+                    </button>
+                    
+                    <button class="template-btn" onclick="sendTemplate('050-1234567', 'bio')">
+                        <i class="fas fa-user-md"></i>
+                        <span class="template-title lang-he">קצת עליי</span>
+                        <span class="template-title lang-en hidden">About Me</span>
+                    </button>
+                    
+                    <button class="template-btn" onclick="sendTemplate('050-1234567', 'qa')">
+                        <i class="fas fa-question-circle"></i>
+                        <span class="template-title lang-he">שאלון קצר</span>
+                        <span class="template-title lang-en hidden">Quick Q&A</span>
+                    </button>
+                    
+                    <button class="template-btn" onclick="sendTemplate('050-1234567', 'locations')">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span class="template-title lang-he">מיקומים</span>
+                        <span class="template-title lang-en hidden">Locations</span>
+                    </button>
+                    
+                    <button class="template-btn" onclick="sendLocationOptions('050-1234567')">
+                        <i class="fas fa-location-arrow"></i>
+                        <span class="template-title lang-he">שלח מיקום</span>
+                        <span class="template-title lang-en hidden">Send Location</span>
+                    </button>
+                    
+                    <button class="template-btn" onclick="sendTemplate('050-1234567', 'website')">
+                        <i class="fas fa-globe"></i>
+                        <span class="template-title lang-he">אתר</span>
+                        <span class="template-title lang-en hidden">Website</span>
+                    </button>
+                    
+                    <button class="template-btn" onclick="openAppointmentForm('050-1234567')">
+                        <i class="fas fa-calendar-check"></i>
+                        <span class="template-title lang-he">תור</span>
+                        <span class="template-title lang-en hidden">Appointment</span>
+                    </button>
+                    
+                    <button class="template-btn" onclick="sendTemplate('050-1234567', 'treatments')">
+                        <i class="fas fa-heartbeat"></i>
+                        <span class="template-title lang-he">טיפולים</span>
+                        <span class="template-title lang-en hidden">Treatments</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="action-btn btn-call" onclick="callNumber('050-1234567')">
+                    <i class="fas fa-phone"></i> 
+                    <span class="lang-he">התקשר</span>
+                    <span class="lang-en hidden">Call</span>
+                </button>
+                
+                <button class="action-btn btn-whatsapp" onclick="openWhatsApp('050-1234567')">
+                    <i class="fab fa-whatsapp"></i> 
+                    <span class="lang-he">WhatsApp</span>
+                    <span class="lang-en hidden">WhatsApp</span>
+                </button>
+                
+                <button class="action-btn btn-appointment" onclick="openAppointmentForm('050-1234567')">
+                    <i class="fas fa-calendar-plus"></i> 
+                    <span class="lang-he">קבע תור</span>
+                    <span class="lang-en hidden">Book</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Message Template Modal -->
+    <div id="messageModal" class="message-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle"></h3>
+                <button class="close-btn" onclick="closeModal()">×</button>
+            </div>
+            <div class="message-preview" id="messageContent"></div>
+            <div class="modal-actions">
+                <button class="action-btn btn-whatsapp" onclick="confirmSend('whatsapp')">
+                    <i class="fab fa-whatsapp"></i> 
+                    <span class="lang-he">שלח</span>
+                    <span class="lang-en hidden">Send</span>
+                </button>
+                <button class="action-btn btn-call" onclick="confirmSend('call')">
+                    <i class="fas fa-phone"></i> 
+                    <span class="lang-he">התקשר</span>
+                    <span class="lang-en hidden">Call</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Location Options Modal -->
+    <div id="locationModal" class="message-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <span class="lang-he">📍 בחר קליניקה לשליחה</span>
+                    <span class="lang-en hidden">📍 Choose Clinic to Send</span>
+                </h3>
+                <button class="close-btn" onclick="closeLocationModal()">×</button>
+            </div>
+            
+            <div style="text-align: center;">
+                <button class="location-btn" onclick="sendLocationViaWhatsApp('jaffa')">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span class="lang-he">קליניקת יפו</span>
+                    <span class="lang-en hidden">Jaffa Clinic</span>
+                </button>
+                
+                <button class="location-btn" onclick="sendLocationViaWhatsApp('telaviv')">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span class="lang-he">קליניקת תל אביב</span>
+                    <span class="lang-en hidden">Tel Aviv Clinic</span>
+                </button>
+                
+                <br><br>
+                
+                <button class="location-btn" style="background: linear-gradient(135deg, #4285F4 0%, #34A853 100%);" onclick="openGoogleMaps('jaffa')">
+                    <i class="fab fa-google"></i>
+                    <span class="lang-he">יפו - Google Maps</span>
+                    <span class="lang-en hidden">Jaffa - Google Maps</span>
+                </button>
+                
+                <button class="location-btn" style="background: linear-gradient(135deg, #4285F4 0%, #34A853 100%);" onclick="openGoogleMaps('telaviv')">
+                    <i class="fab fa-google"></i>
+                    <span class="lang-he">ת"א - Google Maps</span>
+                    <span class="lang-en hidden">TLV - Google Maps</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Appointment Form Modal -->
+    <div id="appointmentModal" class="message-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <span class="lang-he">📅 טופס קביעת תור</span>
+                    <span class="lang-en hidden">📅 Appointment Form</span>
+                </h3>
+                <button class="close-btn" onclick="closeAppointmentModal()">×</button>
+            </div>
+            
+            <div class="appointment-form">
+                <div class="form-group">
+                    <label class="lang-he">מה הבעיה/תסמינים? 🤕</label>
+                    <label class="lang-en hidden">What's the problem? 🤕</label>
+                    <textarea id="problem" placeholder="כאבי גב, מיגרנות..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="lang-he">כמה זמן? ⏰</label>
+                    <label class="lang-en hidden">How long? ⏰</label>
+                    <select id="duration">
+                        <option value="days">ימים / Days</option>
+                        <option value="weeks">שבועות / Weeks</option>
+                        <option value="months">חודשים / Months</option>
+                        <option value="years">שנים / Years</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="lang-he">איזה קליניקה? 📍</label>
+                    <label class="lang-en hidden">Which clinic? 📍</label>
+                    <select id="location">
+                        <option value="jaffa">יפו (חצרות יפו, סלמה) / Jaffa</option>
+                        <option value="telaviv">תל אביב (קהילת אודסה 25) / Tel Aviv</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="lang-he">הערות 📝</label>
+                    <label class="lang-en hidden">Notes 📝</label>
+                    <textarea id="notes" placeholder="זמנים מועדפים..."></textarea>
+                </div>
+                
+                <div class="clinic-info">
+                    <h4>
+                        <i class="fas fa-map-marker-alt"></i> 
+                        <span class="lang-he">2 קליניקות:</span>
+                        <span class="lang-en hidden">2 Clinics:</span>
+                    </h4>
+                    <p>
+                        <strong>1. <span class="lang-he">יפו:</span><span class="lang-en hidden">Jaffa:</span></strong><br>
+                        <span class="lang-he">רחוב חצרות יפו, סלמה (ליד בנק מזרחי טפחות)</span>
+                        <span class="lang-en hidden">Hatzerot Yaffo St, Salame (near Mizrahi Bank)</span>
+                    </p>
+                    <p>
+                        <strong>2. <span class="lang-he">תל אביב:</span><span class="lang-en hidden">Tel Aviv:</span></strong><br>
+                        <span class="lang-he">קהילת אודסה 25</span>
+                        <span class="lang-en hidden">Kehilat Odessa 25</span>
+                    </p>
+                </div>
+            </div>
+            
+            <div class="modal-actions">
+                <button class="action-btn btn-whatsapp" onclick="sendAppointmentRequest()">
+                    <i class="fab fa-whatsapp"></i> 
+                    <span class="lang-he">שלח בקשה</span>
+                    <span class="lang-en hidden">Send Request</span>
+                </button>
+                <button class="action-btn btn-call" onclick="callForAppointment()">
+                    <i class="fas fa-phone"></i> 
+                    <span class="lang-he">התקשר</span>
+                    <span class="lang-en hidden">Call</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const clinicLocations = {
+            jaffa: {
+                name_he: 'קליניקת יפו',
+                name_en: 'Jaffa Clinic',
+                address_he: 'רחוב חצרות יפו, סלמה, יפו (ליד בנק מזרחי טפחות)',
+                address_en: 'Hatzerot Yaffo Street, Salame, Jaffa (near Mizrahi Tefahot Bank)',
+                googleMaps: 'https://maps.google.com/?q=חצרות+יפו+סלמה+יפו',
+                lat: 32.0530,
+                lng: 34.7589
+            },
+            telaviv: {
+                name_he: 'קליניקת תל אביב',
+                name_en: 'Tel Aviv Clinic',
+                address_he: 'קהילת אודסה 25, תל אביב',
+                address_en: 'Kehilat Odessa 25, Tel Aviv',
+                googleMaps: 'https://maps.google.com/?q=קהילת+אודסה+25+תל+אביב',
+                lat: 32.0853,
+                lng: 34.7818
+            }
+        };
+        
+        const messageTemplates = {
+            welcome: {
+                he: `שלום! 🙏
+
+תודה שפנית אליי.
+אני ד"ר רוני ספיר, ואשמח לעזור לך.
+
+אני מתמחה באקופונקטורה ורפואה אינטגרטיבית, 
+עם מעל 35 שנות ניסיון קליני.
+
+איך אני יכול לעזור לך היום?
+
+📞 054-4634923
+🌐 https://ronisapir.com
+
+ד"ר רוני ספיר, Ph.D`,
+                en: `Hello! 🙏
+
+Thank you for reaching out.
+I'm Dr. Roni Sapir, and I'd be happy to help you.
+
+I specialize in acupuncture and integrative medicine,
+with over 35 years of clinical experience.
+
+How can I help you today?
+
+📞 054-4634923
+🌐 https://ronisapir.com
+
+Dr. Roni Sapir, Ph.D`
+            },
+            bio: {
+                he: `🩺 ד"ר רוני ספיר
+
+👨‍⚕️ השכלה:
+• Ph.D ברפואה אינטגרטיבית
+• רפואה סינית מסורתית (TCM)
+• אקופונקטורה מתקדמת
+• יוגה ואיורוודה טיפולית
+
+🌟 ניסיון:
+• מעל 35 שנה בטיפול קליני
+• אלפי מטופלים מרוצים
+
+💼 התמחויות:
+• אקופונקטורה קלינית
+• כאב כרוני
+• איזון הורמונלי
+• מתח וחרדה
+• בעיות שינה
+
+📍 2 קליניקות:
+1. יפו - חצרות יפו, סלמה
+2. תל אביב - קהילת אודסה 25
+
+📞 054-4634923
+🌐 https://ronisapir.com`,
+                en: `🩺 Dr. Roni Sapir
+
+👨‍⚕️ Education:
+• Ph.D in Integrative Medicine
+• Traditional Chinese Medicine (TCM)
+• Advanced Acupuncture
+• Therapeutic Yoga & Ayurveda
+
+🌟 Experience:
+• 35+ years clinical practice
+• Thousands of satisfied patients
+
+💼 Specializations:
+• Clinical Acupuncture
+• Chronic Pain
+• Hormonal Balance
+• Stress & Anxiety
+• Sleep Issues
+
+📍 2 Clinics:
+1. Jaffa - Hatzerot Yaffo, Salame
+2. Tel Aviv - Kehilat Odessa 25
+
+📞 054-4634923
+🌐 https://ronisapir.com`
+            },
+            qa: {
+                he: `📋 שאלון קצר
+
+כדי שאוכל לעזור בצורה הטובה ביותר:
+
+1️⃣ מה הבעיה/תסמינים?
+2️⃣ כמה זמן זה נמשך?
+3️⃣ קליניקה מועדפת?
+   • יפו (חצרות יפו, סלמה)
+   • תל אביב (קהילת אודסה 25)
+4️⃣ זמנים מועדפים?
+
+תוכל לענות כאן או להתקשר: 📞 054-4634923
+
+ד"ר רוני ספיר`,
+                en: `📋 Quick Questionnaire
+
+To best help you:
+
+1️⃣ What's the problem/symptoms?
+2️⃣ How long has this been going on?
+3️⃣ Preferred clinic?
+   • Jaffa (Hatzerot Yaffo, Salame)
+   • Tel Aviv (Kehilat Odessa 25)
+4️⃣ Preferred times?
+
+Answer here or call: 📞 054-4634923
+
+Dr. Roni Sapir`
+            },
+            locations: {
+                he: `📍 2 קליניקות
+
+🏥 1. יפו
+📍 רחוב חצרות יפו, סלמה
+🏦 ליד בנק מזרחי טפחות
+🚆 רכבת: תחנת בת ים - יורדים
+📞 054-4634923
+
+🗺️ Google Maps:
+https://maps.google.com/?q=חצרות+יפו+סלמה+יפו
+
+🏥 2. תל אביב
+📍 קהילת אודסה 25
+⏰ בתיאום מראש
+📞 054-4634923
+
+🗺️ Google Maps:
+https://maps.google.com/?q=קהילת+אודסה+25+תל+אביב
+
+אשלח לך מיקום מדויק ב-WhatsApp! 📲
+
+ד"ר רוני ספיר`,
+                en: `📍 2 Clinic Locations
+
+🏥 1. Jaffa
+📍 Hatzerot Yaffo St, Salame
+🏦 Near Mizrahi Tefahot Bank
+🚆 Train: Bat Yam Station
+📞 054-4634923
+
+🗺️ Google Maps:
+https://maps.google.com/?q=Hatzerot+Yaffo+Salame+Jaffa
+
+🏥 2. Tel Aviv
+📍 Kehilat Odessa 25
+⏰ By appointment
+📞 054-4634923
+
+🗺️ Google Maps:
+https://maps.google.com/?q=Kehilat+Odessa+25+Tel+Aviv
+
+I'll send you exact location via WhatsApp! 📲
+
+Dr. Roni Sapir`
+            },
+            website: {
+                he: `🌐 האתר שלי
+
+בקר באתר למידע נוסף:
+https://ronisapir.com
+
+באתר תמצא:
+✅ מידע על טיפולים
+✅ תעודות ואישורים
+✅ המלצות ממטופלים
+✅ מאמרים בריאותיים
+✅ דרכי התקשרות
+
+📞 מעדיף לדבר?
+054-4634923
+
+ד"ר רוני ספיר`,
+                en: `🌐 My Website
+
+Visit for more information:
+https://ronisapir.com
+
+On the site:
+✅ Treatment information
+✅ Certificates & credentials
+✅ Patient testimonials
+✅ Health articles
+✅ Contact methods
+
+📞 Prefer to talk?
+054-4634923
+
+Dr. Roni Sapir`
+            },
+            treatments: {
+                he: `💆 הטיפולים שלי
+
+🩺 אקופונקטורה:
+• כאב כרוני
+• מיגרנות
+• כאבי גב וצוואר
+
+🧘 רפואה אינטגרטיבית:
+• איזון הורמונלי
+• מתח וחרדה
+• בעיות שינה
+• עייפות
+
+🌿 רפואה סינית:
+• פולסולוגיה
+• רפואת צמחים
+• קופינג
+
+💪 איורוודה:
+• תזונה אישית
+• עיסוי
+• דטוקס
+
+כל טיפול מותאם אישית! 🎯
+
+📞 054-4634923
+🌐 https://ronisapir.com
+
+ד"ר רוני ספיר`,
+                en: `💆 My Treatments
+
+🩺 Acupuncture:
+• Chronic pain
+• Migraines
+• Back & neck pain
+
+🧘 Integrative Medicine:
+• Hormonal balance
+• Stress & anxiety
+• Sleep issues
+• Fatigue
+
+🌿 Chinese Medicine:
+• Pulse diagnosis
+• Herbal medicine
+• Cupping
+
+💪 Ayurveda:
+• Personalized nutrition
+• Massage
+• Detox
+
+Each treatment is customized! 🎯
+
+📞 054-4634923
+🌐 https://ronisapir.com
+
+Dr. Roni Sapir`
+            }
+        };
+        
+        let currentPhone = '';
+        let currentTemplate = '';
+        let currentLang = 'he';
+        
+        function toggleLanguage() {
+            currentLang = currentLang === 'he' ? 'en' : 'he';
+            
+            document.body.classList.toggle('ltr', currentLang === 'en');
+            document.documentElement.setAttribute('lang', currentLang);
+            document.documentElement.setAttribute('dir', currentLang === 'he' ? 'rtl' : 'ltr');
+            
+            document.querySelectorAll('.lang-he').forEach(el => {
+                el.classList.toggle('hidden', currentLang !== 'he');
+            });
+            
+            document.querySelectorAll('.lang-en').forEach(el => {
+                el.classList.toggle('hidden', currentLang !== 'en');
+            });
+            
+            document.getElementById('currentLang').textContent = currentLang === 'he' ? 'עב' : 'EN';
+            document.getElementById('targetLang').textContent = currentLang === 'he' ? 'EN' : 'עב';
+            
+            localStorage.setItem('preferredLanguage', currentLang);
+        }
+        
+        function sendTemplate(phone, templateKey) {
+            currentPhone = phone;
+            currentTemplate = templateKey;
+            
+            const template = messageTemplates[templateKey];
+            const content = template[currentLang];
+            
+            const titles = {
+                he: {
+                    welcome: '👋 ברוך הבא',
+                    bio: '🩺 קצת עליי',
+                    qa: '📋 שאלון קצר',
+                    locations: '📍 מיקומים',
+                    website: '🌐 האתר',
+                    treatments: '💆 טיפולים'
+                },
+                en: {
+                    welcome: '👋 Welcome',
+                    bio: '🩺 About Me',
+                    qa: '📋 Quick Q&A',
+                    locations: '📍 Locations',
+                    website: '🌐 Website',
+                    treatments: '💆 Treatments'
+                }
+            };
+            
+            document.getElementById('modalTitle').textContent = titles[currentLang][templateKey];
+            document.getElementById('messageContent').textContent = content;
+            document.getElementById('messageModal').classList.add('show');
+        }
+        
+        function closeModal() {
+            document.getElementById('messageModal').classList.remove('show');
+        }
+        
+        function confirmSend(method) {
+            const message = document.getElementById('messageContent').textContent;
+            const cleanPhone = currentPhone.replace(/[^\d]/g, '');
+            
+            if (method === 'whatsapp') {
+                const encoded = encodeURIComponent(message);
+                window.open(`https://wa.me/972${cleanPhone}?text=${encoded}`, '_blank');
+            } else if (method === 'call') {
+                window.location.href = `tel:${currentPhone}`;
+            }
+            
+            closeModal();
+        }
+        
+        function sendLocationOptions(phone) {
+            currentPhone = phone;
+            document.getElementById('locationModal').classList.add('show');
+        }
+        
+        function closeLocationModal() {
+            document.getElementById('locationModal').classList.remove('show');
+        }
+        
+        function sendLocationViaWhatsApp(clinic) {
+            const loc = clinicLocations[clinic];
+            const message = currentLang === 'he' ? 
+                `📍 ${loc.name_he}\n\n${loc.address_he}\n\n🗺️ מפה:\n${loc.googleMaps}\n\nד"ר רוני ספיר\n📞 054-4634923` :
+                `📍 ${loc.name_en}\n\n${loc.address_en}\n\n🗺️ Map:\n${loc.googleMaps}\n\nDr. Roni Sapir\n📞 054-4634923`;
+            
+            const cleanPhone = currentPhone.replace(/[^\d]/g, '');
+            const encoded = encodeURIComponent(message);
+            window.open(`https://wa.me/972${cleanPhone}?text=${encoded}`, '_blank');
+            
+            closeLocationModal();
+        }
+        
+        function openGoogleMaps(clinic) {
+            const loc = clinicLocations[clinic];
+            window.open(loc.googleMaps, '_blank');
+            closeLocationModal();
+        }
+        
+        function openAppointmentForm(phone) {
+            currentPhone = phone;
+            document.getElementById('appointmentModal').classList.add('show');
+        }
+        
+        function closeAppointmentModal() {
+            document.getElementById('appointmentModal').classList.remove('show');
+        }
+        
+        function sendAppointmentRequest() {
+            const problem = document.getElementById('problem').value;
+            const duration = document.getElementById('duration').value;
+            const location = document.getElementById('location').value;
+            const notes = document.getElementById('notes').value;
+            
+            const locationText = location === 'jaffa' ? 
+                (currentLang === 'he' ? 'יפו (חצרות יפו, סלמה)' : 'Jaffa (Hatzerot Yaffo, Salame)') :
+                (currentLang === 'he' ? 'תל אביב (קהילת אודסה 25)' : 'Tel Aviv (Kehilat Odessa 25)');
+            
+            const message = currentLang === 'he' ? 
+                `📅 בקשה לקביעת תור
+
+שלום ד"ר רוני,
+
+🤕 הבעיה: ${problem || 'לא צוין'}
+⏰ משך: ${duration || 'לא צוין'}
+📍 קליניקה: ${locationText}
+📝 הערות: ${notes || 'אין'}
+
+אשמח לתיאום תור בהקדם.
+תודה! 🙏` :
+                `📅 Appointment Request
+
+Hello Dr. Roni,
+
+🤕 Problem: ${problem || 'Not specified'}
+⏰ Duration: ${duration || 'Not specified'}
+📍 Clinic: ${locationText}
+📝 Notes: ${notes || 'None'}
+
+I'd appreciate scheduling an appointment soon.
+Thank you! 🙏`;
+            
+            const cleanPhone = currentPhone.replace(/[^\d]/g, '');
+            const encoded = encodeURIComponent(message);
+            window.open(`https://wa.me/972${cleanPhone}?text=${encoded}`, '_blank');
+            
+            closeAppointmentModal();
+        }
+        
+        function callForAppointment() {
+            window.location.href = `tel:${currentPhone}`;
+            closeAppointmentModal();
+        }
+        
+        function callNumber(phone) {
+            window.location.href = `tel:${phone}`;
+        }
+        
+        function openWhatsApp(phone) {
+            const cleanPhone = phone.replace(/[^\d]/g, '');
+            window.open(`https://wa.me/972${cleanPhone}`, '_blank');
+        }
+        
+        window.onload = function() {
+            const savedLang = localStorage.getItem('preferredLanguage');
+            if (savedLang && savedLang !== currentLang) {
+                toggleLanguage();
+            }
+        };
+    </script>
+</body>
+</html>
